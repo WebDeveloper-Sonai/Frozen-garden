@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Hub | Frozen Garden Resort & Restaurants</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:"DM Sans",sans-serif;background:#f4f6f1;color:#25312d}.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#173f35;color:white;padding:24px 16px}.brand{display:block;color:white;text-decoration:none;font:500 17px "Playfair Display",serif;margin-bottom:22px}.side a.module-link{display:block;color:rgba(255,255,255,.72);text-decoration:none;padding:10px 12px;font-size:10px;border-radius:4px}.side a.active{background:rgba(255,255,255,.1);color:white}.main{padding:30px}.heading{display:flex;justify-content:space-between;align-items:end}.heading p{margin:0 0 5px;color:#75827a;text-transform:uppercase;letter-spacing:.12em;font-size:8px}.heading h1{font:500 36px "Playfair Display",serif;margin:0}.heading button{height:40px;border:0;background:#173f35;color:white;padding:0 16px;font-size:9px}.toolbar{display:flex;gap:8px;margin-top:22px}.toolbar input,.toolbar select{height:38px;border:1px solid #dde3dc;background:white;padding:0 10px}.toolbar input{flex:1}.panel{background:white;border:1px solid #e3e7e0;margin-top:12px;overflow:hidden}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:#75827a;text-transform:uppercase;font-size:8px;letter-spacing:.08em;padding:12px;border-bottom:1px solid #e8ece7}td{padding:13px 12px;border-bottom:1px solid #edf0ec}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf3ef;color:#247a62;font-size:8px}.status.warn{background:#fff3dd;color:#a8751c}.actions button{height:30px;border:1px solid #dce2dc;background:white;margin-right:4px;font-size:8px}.toast{position:fixed;right:24px;bottom:24px;background:#173f35;color:white;padding:14px 18px;font-size:11px;opacity:0;transform:translateY(20px);transition:.25s}.toast.show{opacity:1;transform:none}@media(max-width:900px){.app{grid-template-columns:70px 1fr}.side a.brand{font-size:0}.side a.module-link{font-size:0}.main{padding:24px 16px}}@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.panel{overflow-x:auto}table{min-width:760px}.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"><a class="brand" href="index.html">Frozen Garden</a><a class="module-link" href="index.html">Overview</a></aside>
+    <main class="main">
+      <div class="heading"><div><p id="category">Operations</p><h1 id="moduleTitle">Module</h1></div><button id="newRecord">+ New record</button></div>
+      <div class="toolbar"><input id="search" placeholder="Search records"><select id="statusFilter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Completed</option></select></div>
+      <section class="panel"><table><thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="../js-core-data-service.js"></script>
+  <script>
+    const modules=[
+      ["Properties","properties"],["Buildings","buildings"],["Floors","floors"],["Room categories","room-categories"],["Room assignments","room-assignments"],
+      ["Walk-in bookings","walk-in-bookings"],["Group bookings","group-bookings"],["Corporate bookings","corporate-bookings"],["Check-in","check-in"],["Check-out","check-out"],
+      ["Room transfers","room-transfers"],["Waitlist","waitlist"],["Guest history","guest-history"],["Invoices","invoices"],["Payments","payments"],["Refunds","refunds"],
+      ["Rates","rates"],["Revenue management","revenue-management"],["Availability","availability"],["Channel manager","channel-manager"],["Outlets","outlets"],
+      ["Menu management","menu-management"],["Menu categories","menu-categories"],["Menu items","menu-items"],["Modifiers","modifiers"],["Allergens","allergens"],
+      ["Tables","tables"],["Floor plan","floor-plan"],["Kitchen stations","kitchen-stations"],["Room service","room-service"],["Housekeeping assignments","housekeeping-assignments"],
+      ["Room inspections","room-inspections"],["Maintenance requests","maintenance-requests"],["Stock movements","stock-movements"],["Stock transfers","stock-transfers"],
+      ["Purchase orders","purchase-orders"],["Goods receiving","goods-receiving"],["Suppliers","suppliers"],["Recipes","recipes"],["Food costing","food-costing"],
+      ["Food safety","food-safety"],["Departments","departments"],["Attendance","attendance"],["Shifts","shifts"],["Leave management","leave-management"],
+      ["Payroll","payroll"],["Training","training"],["Performance","performance"],["Banquet management","banquet-management"],["Spa management","spa-management"],
+      ["Facilities management","facilities-management"],["Transport","transport"],["Parking","parking"],["Asset management","asset-management"],["Loyalty","loyalty"],
+      ["Vouchers","vouchers"],["Complaints","complaints"],["Lost and found","lost-and-found"],["Marketing","marketing"],["Campaigns","campaigns"],["Tasks","tasks"],
+      ["Calendar","calendar"],["Analytics","analytics"],["Financial reports","financial-reports"],["Audit logs","audit-logs"],["Notifications","notifications"],
+      ["Global search","global-search"],["CMS","cms"],["Website settings","website-settings"],["User management","user-management"],["Role permissions","role-permissions"],
+      ["Integrations","integrations"],["Backup and restore","backup-restore"],["Profile","profile"]
+    ];
+    const side=document.querySelector("#side");
+    side.insertAdjacentHTML("beforeend",modules.map(([name,slug])=>`<a class="module-link" href="?module=${slug}" data-slug="${slug}">${name}</a>`).join(""));
+    const params=new URLSearchParams(location.search),slug=params.get("module")||"properties",item=modules.find(m=>m[1]==slug)||modules[0];
+    document.querySelector("#moduleTitle").textContent=item[0];document.querySelector("#category").textContent=`${item[0]} module`;
+    document.querySelector(`[data-slug="${item[1]}"]`)?.classList.add("active");
+    const statuses=["Open","In progress","Completed","Completed","Open"],owners=["Front office","Operations","Housekeeping","Finance","Reservations"];
+    let records=Array.from({length:12},(_,i)=>({id:`${item[1].slice(0,3).toUpper().padEnd(3,"0")}-${String(104+i)}`,name:`${item[0]} record ${i+1}`,owner:owners[i%owners.length],date:`2026-12-${String((i%27)+1).padStart(2,"0")}`,status:statuses[i%statuses.length]}));
+    const rows=document.querySelector("#rows"),search=document.querySelector("#search"),statusFilter=document.querySelector("#statusFilter"),toast=document.querySelector("#toast");
+    function notify(message){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400)}
+    function render(){let data=records;const query=search.value.trim().toLowerCase();if(query)data=data.filter(r=>Object.values(r).join(" ").toLowerCase().includes(query));if(statusFilter.value)data=data.filter(r=>r.status===statusFilter.value);rows.innerHTML=data.map(r=>`<tr><td>${r.id}</td><td><strong>${r.name}</strong></td><td>${r.owner}</td><td>${r.date}</td><td><span class="status ${r.status==="Open"?"warn":""}">${r.status}</span></td><td class="actions"><button data-action="view" data-id="${r.id}">View</button><button data-action="complete" data-id="${r.id}">Complete</button></td></tr>`).join("")||`<tr><td colspan="6">No matching records</td></tr>`}
+    search.addEventListener("input",render);statusFilter.addEventListener("change",render);
+    document.querySelector("#newRecord").addEventListener("click",()=>{const record={id:`${item[1].slice(0,3).toUpperCase()}-${Date.now().toString().slice(-4)}`,name:`New ${item[0]} record`,owner:"Operations",date:"2026-12-06",status:"Open"};records.unshift(record);render();notify("New record created")});
+    rows.addEventListener("click",event=>{const button=event.target.closest("button");if(!button)return;const record=records.find(r=>r.id===button.dataset.id);if(!record)return;if(button.dataset.action==="complete"){record.status="Completed";notify(`${record.id} marked completed`)}else notify(`Opened ${record.id}`);render()});render();
+  </script>
+</body>
+</html>

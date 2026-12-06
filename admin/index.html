@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Frozen Garden Resort & Restaurants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--forest:#173f35;--green:#247a62;--gold:#c6a15b;--ivory:#f7f7f2;--ink:#25312d;--muted:#75827a;--line:#e4e8e2}
+    *{box-sizing:border-box}body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#f4f6f1}.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+    .sidebar{background:var(--forest);color:white;padding:24px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:white}.brand-mark{width:38px;height:38px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center}.brand-mark svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.3}.brand strong{display:block;font:italic 500 17px "Playfair Display",serif}.brand small{display:block;font-size:7px;text-transform:uppercase;letter-spacing:.14em;margin-top:4px}
+    .nav{margin-top:32px}.nav-label{padding:10px 12px 6px;color:#91a69e;text-transform:uppercase;letter-spacing:.13em;font-size:8px}.nav a{height:40px;padding:0 12px;display:flex;align-items:center;gap:10px;border-radius:5px;color:rgba(255,255,255,.68);text-decoration:none;font-size:11px}.nav a.active,.nav a:hover{background:rgba(255,255,255,.1);color:white}.nav a span{width:18px;text-align:center;color:#dcc58f}.sidebar-bottom{margin-top:auto}.logout{width:100%;height:40px;border:1px solid rgba(255,255,255,.18);background:transparent;color:white;cursor:pointer;font-size:10px}
+    .main{min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.search{width:min(360px,40vw);height:38px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;padding:0 12px;color:#9aa49e;font-size:11px}.search span{margin-right:8px}.top-actions{display:flex;align-items:center;gap:18px}.icon-button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:white;cursor:pointer}.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#dde7df;display:grid;place-items:center;font-size:11px;color:var(--forest)}.profile strong{display:block;font-size:11px}.profile small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+    .content{padding:30px 34px 50px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.heading p{margin:0 0 6px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.heading h1{font:500 34px "Playfair Display",serif;margin:0}.heading-actions{display:flex;gap:8px}.heading-actions button{height:38px;border:1px solid var(--line);background:white;border-radius:4px;padding:0 14px;font-size:10px;cursor:pointer}.heading-actions button.primary{background:var(--forest);color:white;border-color:var(--forest)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:white;border:1px solid var(--line);border-radius:6px;padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.1em}.stat-top span:last-child{color:var(--green)}.stat strong{display:block;font:500 30px "Playfair Display",serif;margin:12px 0 4px}.stat small{color:var(--muted);font-size:10px}
+    .grid-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.7fr);gap:14px;margin-top:14px}.panel{background:white;border:1px solid var(--line);border-radius:6px;padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel-head h2{font-size:12px;margin:0}.panel-head a{font-size:9px;color:var(--green);text-decoration:none}.chart{height:230px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;display:flex;align-items:end;gap:10px;padding:20px 12px 0}.bar{flex:1;background:linear-gradient(180deg,#9bb9aa,#dce8e1);border-radius:3px 3px 0 0;position:relative}.bar.gold{background:var(--gold)}.chart-labels{display:flex;justify-content:space-around;margin-top:8px;color:var(--muted);font-size:8px}
+    table{width:100%;border-collapse:collapse;font-size:10px}th{text-align:left;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line);padding:9px 6px}td{border-bottom:1px solid #edf0ec;padding:11px 6px}.guest{display:flex;align-items:center;gap:8px}.guest-badge{width:28px;height:28px;border-radius:50%;background:#edf3ef;display:grid;place-items:center;font-size:8px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#eaf4ee;color:#198754;font-size:8px}.status.pending{background:#fff3dd;color:#a8751c}
+    .tasks{display:flex;flex-direction:column}.task{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:11px 0;font-size:10px}.task:last-child{border:0}.task-check{width:16px;height:16px;border:1px solid #ccd5ce;border-radius:50%}.task small{display:block;color:var(--muted);margin-top:3px}.task strong{margin-left:auto;color:var(--gold);font-size:8px}
+    .toast-admin{position:fixed;right:24px;bottom:24px;background:var(--forest);color:white;padding:14px 18px;font-size:11px;transform:translateY(30px);opacity:0;transition:.25s}.toast-admin.show{transform:none;opacity:1}
+    @media(max-width:980px){.app{grid-template-columns:72px 1fr}.sidebar{padding:18px 12px}.brand>span:last-child,.nav a:not(.active){font-size:0}.brand{justify-content:center}.nav a{justify-content:center}.nav-label{display:none}.sidebar-bottom{display:flex}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+    @media(max-width:650px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 16px}.search{display:none}.content{padding:24px 16px}.heading-actions button:not(.primary){display:none}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:24px}.grid-main{display:block}.panel:last-child{margin-top:14px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 40V20M22 27C12 27 7 21 7 12c9 0 15 5 15 15ZM22 22C32 22 37 16 37 7c-9 0-15 5-15 15Z"/><path d="M13 39h18"/></svg></span>
+        <span><strong>Frozen Garden</strong><small>Resort &amp; Restaurants</small></span>
+      </a>
+      <nav class="nav" aria-label="Dashboard">
+        <div class="nav-label">Workspace</div>
+        <a class="active" href="index.html"><span>⌂</span>Overview</a>
+        <a href="reservations.html"><span>▦</span>Reservations</a>
+        <a href="rooms.html"><span>▧</span>Rooms &amp; Availability</a>
+        <a href="folios.html"><span>▤</span>Guest Folios</a>
+        <a href="guests.html"><span>◎</span>Guests &amp; CRM</a>
+        <a href="events.html"><span>◇</span>Events &amp; Banquets</a>
+        <a href="guests.html"><span>♙</span>Guests</a>
+        <a href="rooms.html"><span>◫</span>Rooms</a>
+        <a href="pos.html"><span>⌑</span>Restaurant &amp; POS</a>
+        <a href="kitchen-display.html"><span>◫</span>Kitchen display</a>
+        <a href="housekeeping.html"><span>◆</span>Housekeeping</a>
+        <a href="maintenance.html"><span>⚒</span>Maintenance</a>
+        <a href="reports.html"><span>₹</span>Finance &amp; Reports</a>
+        <div class="nav-label">Management</div>
+        <a href="employees.html"><span>♟</span>Employees</a>
+        <a href="inventory.html"><span>▣</span>Inventory</a>
+        <a href="reports.html"><span>◷</span>Reports</a>
+        <a href="employees.html"><span>♟</span>Employees</a>
+        <a href="laundry.html"><span>◈</span>Laundry</a>
+        <a href="settings.html"><span>⚙</span>System Settings</a>
+        <a href="operations.html"><span>▦</span>All Operations Modules</a>
+        <a href="payments.html"><span>₹</span>Payments</a>
+        <a href="complaints.html"><span>!</span>Guest Complaints</a>
+        <a href="notifications.html"><span>♢</span>Notifications</a>
+        <a href="spa.html"><span>✦</span>Spa Management</a>
+        <a href="lost-found.html"><span>⌕</span>Lost &amp; Found</a>
+        <a href="transport.html"><span>◇</span>Transport</a>
+        <a href="loyalty.html"><span>★</span>Guest Loyalty</a>
+        <a href="vouchers.html"><span>▣</span>Vouchers</a>
+        <a href="expenses.html"><span>₹</span>Expenses</a>
+        <a href="payroll.html"><span>▤</span>Payroll</a>
+        <a href="leave-approvals.html"><span>✓</span>Leave Approvals</a>
+        <a href="audit-logs.html"><span>◷</span>Audit Logs</a>
+        <a href="rates.html"><span>₹</span>Room Rates</a>
+        <a href="availability.html"><span>▦</span>Availability</a>
+        <a href="channel-manager.html"><span>◎</span>Channel Manager</a>
+        <a href="waitlist.html"><span>⌛</span>Waitlist</a>
+        <a href="check-in.html"><span>→</span>Guest Check-in</a>
+        <a href="check-out.html"><span>←</span>Guest Check-out</a>
+        <a href="room-transfers.html"><span>⇄</span>Room Transfers</a>
+        <a href="floors.html"><span>▦</span>Floor Plan</a>
+        <a href="tables.html"><span>◯</span>Restaurant Tables</a>
+        <a href="purchase-orders.html"><span>▣</span>Purchase Orders</a>
+        <a href="goods-receiving.html"><span>↓</span>Goods Receiving</a>
+        <a href="properties.html"><span>⌂</span>Property Profile</a>
+        <a href="menu-items.html"><span>≡</span>Menu Items</a>
+        <a href="suppliers.html"><span>□</span>Suppliers</a>
+        <a href="recipes.html"><span>♨</span>Recipe Library</a>
+        <a href="stock-movements.html"><span>⇄</span>Stock Movements</a>
+        <a href="tasks.html"><span>✓</span>Tasks &amp; Workflow</a>
+        <a href="calendar.html"><span>◷</span>Operations Calendar</a>
+        <a href="training.html"><span>◎</span>Training</a>
+        <a href="performance.html"><span>★</span>Performance</a>
+        <a href="facilities.html"><span>◇</span>Facilities</a>
+        <a href="parking.html"><span>P</span>Parking</a>
+        <a href="assets.html"><span>▦</span>Asset Register</a>
+        <a href="campaigns.html"><span>↗</span>Campaigns</a>
+        <a href="backup-restore.html"><span>⇩</span>Backup &amp; Restore</a>
+        <a href="settings.html"><span>⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-bottom"><button class="logout" id="logout">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="search"><span>⌕</span>Search guests, bookings, rooms...</div>
+        <div class="top-actions"><button class="icon-button" title="Notifications">♢</button><div class="profile"><div class="avatar" id="avatar">AR</div><div><strong id="profileName">Ananya Roy</strong><small id="profileRole">Administrator</small></div></div></div>
+      </header>
+      <section class="content">
+        <div class="heading"><div><p id="todayLabel">Monday, 6 December</p><h1 id="greeting">Good morning, Ananya</h1></div><div class="heading-actions"><button id="exportReport">Export report</button><button id="resetDemo">Reset demo</button><button class="primary" id="newReservation">+ New reservation</button></div></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-top"><span>Occupancy</span><span>↑ 4.8%</span></div><strong>78%</strong><small>26 of 34 rooms occupied</small></div>
+          <div class="stat"><div class="stat-top"><span>Today's revenue</span><span>↑ 12.4%</span></div><strong>₹4.82L</strong><small>₹3.91L rooms, ₹91K dining</small></div>
+          <div class="stat"><div class="stat-top"><span>Arrivals</span><span>Today</span></div><strong>12</strong><small>4 VIP and 8 direct bookings</small></div>
+          <div class="stat"><div class="stat-top"><span>Departures</span><span>Today</span></div><strong>8</strong><small>2 pending final payments</small></div>
+        </div>
+        <div class="grid-main">
+          <section class="panel">
+            <div class="panel-head"><h2>Revenue overview</h2><a href="reports.html">View report →</a></div>
+            <div class="chart"><div class="bar" style="height:42%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:61%"></div><div class="bar" style="height:78%"></div><div class="bar gold" style="height:88%"></div></div>
+            <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Today's priority tasks</h2><a href="tasks.html">View all</a></div><div class="tasks"><div class="task"><span class="task-check"></span><div>Inspect Garden Suite 204<small>Housekeeping · 10:30 AM</small></div><strong>High</strong></div><div class="task"><span class="task-check"></span><div>Receive linen supplier order<small>Inventory · 11:15 AM</small></div><strong>Medium</strong></div><div class="task"><span class="task-check"></span><div>Prepare 48-cover wedding dinner<small>Restaurant · 4:00 PM</small></div><strong>High</strong></div><div class="task"><span class="task-check"></span><div>Review maintenance request<small>Villa 08 · 5:30 PM</small></div><strong>Low</strong></div></div></section>
+        </div>
+        <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>Today's arrivals</h2><a href="reservations.html">View reservations →</a></div><table><thead><tr><th>Guest</th><th>Room</th><th>Arrival</th><th>Nights</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td><div class="guest"><span class="guest-badge">SM</span>Sonal Mehta</div></td><td>Garden Suite 204</td><td>12:30 PM</td><td>3</td><td>₹37,500</td><td><span class="status">Confirmed</span></td></tr><tr><td><div class="guest"><span class="guest-badge">AK</span>Arjun Kapoor</div></td><td>Forest Villa 08</td><td>02:00 PM</td><td>2</td><td>₹37,800</td><td><span class="status pending">Check-in pending</span></td></tr><tr><td><div class="guest"><span class="guest-badge">PR</span>Priya Raman</div></td><td>Garden Pavilion 112</td><td>03:45 PM</td><td>4</td><td>₹39,200</td><td><span class="status">Confirmed</span></td></tr></tbody></table></section>
+      </section>
+    </main>
+  </div>
+  <div class="toast-admin" id="toastAdmin"></div>
+  <script src="../js-core-data-service.js"></script>
+  <script>
+    const session = JSON.parse(localStorage.getItem("fgSession") || sessionStorage.getItem("fgSession") || "null");
+    if (!session || !["admin","manager","worker"].includes(session.role)) window.location.href="../login.html";
+    else {
+      document.querySelector("#profileName").textContent=session.name || "Staff Member";
+      document.querySelector("#profileRole").textContent=session.role==="admin"?"Administrator":session.role==="manager"?"Operations Manager":"Worker";
+      const initials=(session.name||"Staff Member").split(" ").map(p=>p[0]).join("").slice(0,2).toUpperCase();
+      document.querySelector("#avatar").textContent=initials;
+      document.querySelector("#greeting").textContent=`Good morning, ${(session.name||"Team").split(" ")[0]}`;
+    }
+    document.querySelector("#logout").addEventListener("click",()=>{localStorage.removeItem("fgSession");sessionStorage.removeItem("fgSession");window.location.href="../login.html"});
+    const today=new Date();document.querySelector("#todayLabel").textContent=today.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const toast=document.querySelector("#toastAdmin");const notify=message=>{toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)};
+    document.querySelector("#newReservation").addEventListener("click",()=>window.location.href="../booking.html");
+    document.querySelector("#exportReport").addEventListener("click",()=>notify("Revenue report exported as CSV"));
+    document.querySelector("#resetDemo").addEventListener("click",()=>{
+      if (window.FrozenGardenData) {
+        window.FrozenGardenData.reset();
+        localStorage.removeItem("fgLatestReservation");
+        notify("Shared demo records restored");
+      }
+    });
+    if (window.FrozenGardenData) {
+      const reservations = window.FrozenGardenData.get("reservations");
+      document.querySelector(".heading-actions button.primary").addEventListener("click", () => {
+        notify(`${reservations.length} reservations currently in the demo record`);
+      });
+    }
+  </script>
+</body>
+</html>
