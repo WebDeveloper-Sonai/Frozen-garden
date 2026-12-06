@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve Your Stay | Frozen Garden Resort & Restaurants</title>
+  <link rel="icon" href="assets/branding/app-icon.svg" type="image/svg+xml" />
+  <meta name="description" content="Reserve rooms and suites directly at Frozen Garden Resort & Restaurants." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{background:#f7f7f2}.page-nav{height:82px;background:#173f35;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 7.5%}.page-nav a.brand{color:white}.page-nav>a:last-child{font-size:11px;color:#dcbf86}
+    .booking-page{max-width:1120px;margin:auto;padding:70px 30px 100px}.booking-heading{margin-bottom:34px}.booking-heading p{color:#247a62;text-transform:uppercase;letter-spacing:.16em;font-size:9px}.booking-heading h1{font:500 58px/1 "Playfair Display",serif;margin:12px 0}.booking-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);gap:24px}.booking-card,.summary-card{background:white;border:1px solid #e3e7e0}.booking-card{padding:32px}.booking-card h2,.summary-card h2{font:500 25px "Playfair Display",serif;margin:0 0 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field.full{grid-column:1/-1}.field label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#75827a;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;height:48px;border:1px solid #dce2dc;background:white;padding:0 12px;outline:none;color:#25312d}.field textarea{height:90px;padding-top:12px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#247a62}.summary-card{height:max-content;padding:28px;position:sticky;top:24px}.summary-image{height:180px;width:100%;object-fit:cover;margin-bottom:20px}.summary-row{display:flex;justify-content:space-between;border-bottom:1px solid #edf0ec;padding:10px 0;font-size:12px}.summary-row span:first-child{color:#75827a}.summary-total{display:flex;justify-content:space-between;align-items:center;margin:18px 0}.summary-total strong{font:500 26px "Playfair Display",serif}.pay-button{width:100%;height:50px;border:0;background:#173f35;color:white;text-transform:uppercase;letter-spacing:.11em;font-size:10px;cursor:pointer}.secure{margin-top:12px;text-align:center;color:#75827a;font-size:9px}
+    @media(max-width:800px){.booking-page{padding:50px 20px}.booking-heading h1{font-size:44px}.booking-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.summary-card{position:static}}
+  </style>
+</head>
+<body>
+  <header class="page-nav"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 40V20M22 27C12 27 7 21 7 12c9 0 15 5 15 15ZM22 22C32 22 37 16 37 7c-9 0-15 5-15 15Z"/><path d="M13 39h18"/></svg></span><span><strong>Frozen Garden</strong><small>Resort &amp; Restaurants</small></span></a><a href="rooms.html">← All rooms</a></header>
+  <main class="booking-page">
+    <div class="booking-heading"><p>Direct reservation</p><h1>Reserve your stay</h1></div>
+    <div class="booking-layout">
+      <form class="booking-card" id="bookingForm">
+        <h2>Guest information</h2>
+        <div class="form-grid">
+          <div class="field"><label for="firstName">First name</label><input id="firstName" autocomplete="given-name" required /></div>
+          <div class="field"><label for="lastName">Last name</label><input id="lastName" autocomplete="family-name" required /></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="tel" pattern="\+?[0-9][0-9\s\-]{6,18}[0-9]" autocomplete="tel" required /></div>
+          <div class="field"><label for="checkIn">Check-in</label><input id="checkIn" type="date" required /></div>
+          <div class="field"><label for="checkOut">Check-out</label><input id="checkOut" type="date" required /></div>
+          <div class="field"><label for="roomType">Room category</label><select id="roomType"><option value="Garden Suite">Garden Suite</option><option value="Forest Villa">Forest Villa</option><option value="Garden Pavilion">Garden Pavilion</option></select></div>
+          <div class="field"><label for="adults">Adults</label><select id="adults"><option value="1">1 Adult</option><option value="2">2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option></select></div>
+          <div class="field"><label for="children">Children</label><select id="children"><option value="0">None</option><option value="1">1 Child</option><option value="2">2 Children</option><option value="3">3 Children</option></select></div>
+          <div class="field"><label for="rooms">Rooms</label><select id="rooms"><option value="1">1 Room</option><option value="2">2 Rooms</option><option value="3">3 Rooms</option></select></div>
+          <div class="field full"><label for="requests">Special requests</label><textarea id="requests" placeholder="Celebration, dietary preferences or accessibility needs"></textarea></div>
+        </div>
+      </form>
+      <aside class="summary-card"><img class="summary-image" id="summaryImage" src="img/052.jpg" alt="Selected room" /><h2 id="summaryRoom">Garden Suite</h2><div class="summary-row"><span>Dates</span><span id="summaryDates">—</span></div><div class="summary-row"><span>Nights</span><span id="summaryNights">—</span></div><div class="summary-row"><span>Guests</span><span id="summaryGuests">2 adults</span></div><div class="summary-row"><span>Rooms</span><span id="summaryRooms">1</span></div><div class="summary-row"><span>Room total</span><span id="summarySubtotal">₹12,500</span></div><div class="summary-row"><span>Taxes &amp; fees</span><span id="summaryTax">₹2,250</span></div><div class="summary-total"><span>Total</span><strong id="summaryTotal">₹14,750</strong></div><button class="pay-button" type="submit" form="bookingForm">Confirm reservation</button><p class="secure">◈ Secure reservation · No charge in demo mode</p></aside>
+    </div>
+  </main>
+  <script src="js-core-data-service.js"></script>
+  <script>
+    const rooms = {
+      "garden-suite": { name: "Garden Suite", rate: 12500, image: "img/052.jpg" },
+      "forest-villa": { name: "Forest Villa", rate: 18900, image: "img/068.jpg" },
+      "garden-pavilion": { name: "Garden Pavilion", rate: 9800, image: "img/083.jpg" }
+    };
+    const params = new URLSearchParams(location.search);
+    const preset = rooms[params.get("room")] || rooms["garden-suite"];
+    const checkIn = document.querySelector("#checkIn");
+    const checkOut = document.querySelector("#checkOut");
+    const roomType = document.querySelector("#roomType");
+    const adults = document.querySelector("#adults");
+    const children = document.querySelector("#children");
+    const roomCount = document.querySelector("#rooms");
+    const bookingForm = document.querySelector("#bookingForm");
+    const today = new Date();
+    const formatDate = (date) => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    };
+    const isValidDate = (value) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return false;
+      const date = new Date(`${value}T12:00:00`);
+      return !Number.isNaN(date.getTime()) && formatDate(date) === value;
+    };
+    const nextDay = (value) => {
+      const date = new Date(`${value}T12:00:00`);
+      date.setDate(date.getDate() + 1);
+      return formatDate(date);
+    };
+    const todayValue = formatDate(today);
+    const tomorrowValue = nextDay(todayValue);
+    const requestedCheckIn = params.get("checkIn");
+    const selectedCheckIn = isValidDate(requestedCheckIn) && requestedCheckIn >= todayValue
+      ? requestedCheckIn
+      : todayValue;
+    const requestedCheckOut = params.get("checkOut");
+    const selectedCheckOut = isValidDate(requestedCheckOut) && requestedCheckOut > selectedCheckIn
+      ? requestedCheckOut
+      : nextDay(selectedCheckIn);
+    checkIn.min = todayValue;
+    checkIn.value = selectedCheckIn;
+    checkOut.min = nextDay(selectedCheckIn);
+    checkOut.value = selectedCheckOut;
+    roomType.value = preset.name;
+
+    const setQueryChoice = (select, allowedValues, defaultValue) => {
+      const value = params.get(select.id);
+      select.value = allowedValues.includes(value) ? value : defaultValue;
+    };
+    setQueryChoice(adults, ["1", "2", "3", "4"], "2");
+    setQueryChoice(children, ["0", "1", "2", "3"], "0");
+    setQueryChoice(roomCount, ["1", "2", "3"], "1");
+
+    const selectedRoom = () => Object.values(rooms).find((room) => room.name === roomType.value) || preset;
+    const updateSummary = () => {
+      const start = new Date(`${checkIn.value}T12:00:00`);
+      const end = new Date(`${checkOut.value}T12:00:00`);
+      const nights = Math.max(1, Math.round((end - start) / 86400000));
+      const room = selectedRoom();
+      const subtotal = nights * room.rate * Number(roomCount.value);
+      const tax = Math.round(subtotal * 0.18);
+      document.querySelector("#summaryRoom").textContent = room.name;
+      document.querySelector("#summaryImage").src = room.image;
+      document.querySelector("#summaryDates").textContent = `${checkIn.value} – ${checkOut.value}`;
+      document.querySelector("#summaryNights").textContent = nights;
+      document.querySelector("#summaryGuests").textContent =
+        `${adults.value} ${Number(adults.value) === 1 ? "adult" : "adults"}${Number(children.value) ? `, ${children.value} ${Number(children.value) === 1 ? "child" : "children"}` : ""}`;
+      document.querySelector("#summaryRooms").textContent = roomCount.value;
+      document.querySelector("#summarySubtotal").textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+      document.querySelector("#summaryTax").textContent = `₹${tax.toLocaleString("en-IN")}`;
+      document.querySelector("#summaryTotal").textContent = `₹${(subtotal + tax).toLocaleString("en-IN")}`;
+    };
+
+    checkIn.addEventListener("change", () => {
+      if (!checkIn.value) return;
+      checkOut.min = nextDay(checkIn.value);
+      if (!checkOut.value || checkOut.value <= checkIn.value) checkOut.value = checkOut.min;
+      checkOut.setCustomValidity("");
+      updateSummary();
+    });
+    checkOut.addEventListener("change", () => {
+      checkOut.setCustomValidity("");
+      updateSummary();
+    });
+    roomType.addEventListener("change", updateSummary);
+    adults.addEventListener("change", updateSummary);
+    children.addEventListener("change", updateSummary);
+    roomCount.addEventListener("change", updateSummary);
+    updateSummary();
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (checkOut.value <= checkIn.value) {
+        checkOut.setCustomValidity("Check-out must be after check-in.");
+      }
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+      const adultCount = Number(adults.value);
+      const childCount = Number(children.value);
+      const reservation = {
+        id: "FG-" + Date.now().toString().slice(-6),
+        name: `${document.querySelector("#firstName").value.trim()} ${document.querySelector("#lastName").value.trim()}`,
+        email: document.querySelector("#email").value.trim(),
+        phone: document.querySelector("#phone").value.trim(),
+        checkIn: checkIn.value,
+        checkOut: checkOut.value,
+        room: roomType.value,
+        adults: adultCount,
+        children: childCount,
+        rooms: Number(roomCount.value),
+        guests: `${adultCount} ${adultCount === 1 ? "Adult" : "Adults"}${childCount ? `, ${childCount} ${childCount === 1 ? "Child" : "Children"}` : ""}`,
+        total: document.querySelector("#summaryTotal").textContent,
+        status: "Confirmed"
+      };
+      localStorage.setItem("fgLatestReservation", JSON.stringify(reservation));
+      if (window.FrozenGardenData) window.FrozenGardenData.add("reservations", reservation);
+      location.href = "booking-confirmation.html";
+    });
+  </script>
+</body>
+</html>

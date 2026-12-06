@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173f35" />
+  <title>Staff Login | Frozen Garden Resort & Restaurants</title>
+  <link rel="icon" href="assets/branding/app-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.login-page { min-height:100vh; background:#102d24; }
+    .login-shell { min-height:100vh; display:grid; grid-template-columns:52% 48%; }
+    .login-visual { position:relative; min-height:100vh; background:url("img/042.jpg") center/cover; }
+    .login-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,36,27,.2),rgba(10,36,27,.72)); }
+    .login-brand { position:absolute; z-index:2; left:50px; top:42px; color:white; }
+    .login-quote { position:absolute; z-index:2; left:50px; bottom:55px; max-width:440px; color:white; }
+    .login-quote p { font:500 44px/1.08 "Playfair Display",serif; margin:0 0 18px; }
+    .login-quote span { font-size:10px; text-transform:uppercase; letter-spacing:.16em; color:#dcc58f; }
+    .login-panel { background:#f7f7f2; display:flex; flex-direction:column; justify-content:center; padding:60px clamp(40px,8vw,110px); }
+    .login-panel h1 { font:500 48px/1 "Playfair Display",serif; margin:12px 0 10px; }
+    .login-panel .kicker { color:#247a62; }
+    .login-panel > p { color:#75827a; font-size:13px; margin:0 0 30px; }
+    .field { margin-bottom:17px; }
+    .field label { display:block; margin-bottom:8px; text-transform:uppercase; letter-spacing:.12em; font-size:9px; color:#75827a; }
+    .field input, .field select { width:100%; height:48px; border:1px solid #d7ddd7; background:white; padding:0 14px; outline:none; color:#25312d; }
+    .field input:focus, .field select:focus { border-color:#247a62; }
+    .password-wrap { position:relative; }
+    .password-wrap button { position:absolute; right:8px; top:8px; height:32px; border:0; background:transparent; color:#75827a; cursor:pointer; font-size:11px; }
+    .login-options { display:flex; justify-content:space-between; align-items:center; font-size:11px; margin:4px 0 20px; }
+    .login-options label { display:flex; align-items:center; gap:7px; }
+    .login-options a { color:#247a62; }
+    .login-submit { width:100%; height:52px; border:0; background:#173f35; color:white; text-transform:uppercase; letter-spacing:.12em; font-size:10px; cursor:pointer; }
+    .login-error { min-height:18px; color:#dc3545; font-size:12px; margin:12px 0 0; }
+    .quick-login { margin-top:24px; }
+    .quick-login p { text-transform:uppercase; letter-spacing:.13em; font-size:8px; color:#75827a; }
+    .quick-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .quick-grid button { height:38px; border:1px solid #d7ddd7; background:white; color:#25312d; cursor:pointer; font-size:10px; }
+    .demo-note { margin-top:24px; padding:10px 12px; border-left:2px solid #c6a15b; background:#edf0e9; font-size:9px; line-height:1.5; color:#75827a; }
+    .back-link { display:inline-block; margin-bottom:28px; color:#247a62; font-size:11px; }
+    @media(max-width:800px){ .login-shell{grid-template-columns:1fr}.login-visual{display:none}.login-panel{min-height:100vh;padding:40px 24px}.login-panel h1{font-size:40px}.quick-grid{grid-template-columns:1fr}.quick-grid button{height:42px}}
+  </style>
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <aside class="login-visual">
+      <a class="brand login-brand" href="index.html">
+        <span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 40V20M22 27C12 27 7 21 7 12c9 0 15 5 15 15ZM22 22C32 22 37 16 37 7c-9 0-15 5-15 15Z"/><path d="M13 39h18"/></svg></span>
+        <span><strong>Frozen Garden</strong><small>Resort &amp; Restaurants</small></span>
+      </a>
+      <div class="login-quote"><p>Every great stay begins with thoughtful care.</p><span>Staff operations portal</span></div>
+    </aside>
+    <main class="login-panel">
+      <a class="back-link" href="index.html">← Return to resort website</a>
+      <p class="kicker">Frozen Garden</p>
+      <h1>Welcome back</h1>
+      <p>Sign in to your staff workspace.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="name@frozengarden.demo" required /></div>
+        <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" required /><button id="showPassword" type="button">Show</button></div></div>
+        <div class="field"><label for="department">Worker department</label><select id="department"><option value="">Not applicable</option><option>Reception</option><option>Housekeeping</option><option>Restaurant</option><option>Kitchen</option><option>Maintenance</option><option>Inventory</option></select></div>
+        <div class="login-options"><label><input type="checkbox" id="remember" /> Remember me</label><a href="#" id="forgotPassword">Forgot password?</a></div>
+        <button class="login-submit" type="submit">Sign in to workspace</button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+      <div class="quick-login">
+        <p>Quick demo login</p>
+        <div class="quick-grid">
+          <button type="button" data-email="admin@frozengarden.demo" data-password="Admin@123">Admin</button>
+          <button type="button" data-email="manager@frozengarden.demo" data-password="Manager@123">Manager</button>
+          <button type="button" data-email="reception@frozengarden.demo" data-password="Worker@123">Worker</button>
+        </div>
+      </div>
+      <div class="demo-note">DEMO ENVIRONMENT — These accounts are for demonstration purposes only. Do not use these credentials in production.</div>
+    </main>
+  </div>
+  <script>
+    const form = document.querySelector("#loginForm");
+    const email = document.querySelector("#email");
+    const password = document.querySelector("#password");
+    const error = document.querySelector("#loginError");
+    const accounts = [
+      {email:"admin@frozengarden.demo",password:"Admin@123",role:"admin",target:"admin/index.html"},
+      {email:"manager@frozengarden.demo",password:"Manager@123",role:"manager",target:"manager/index.html"},
+      {email:"reception@frozengarden.demo",password:"Worker@123",role:"worker",department:"Reception",target:"worker/index.html"},
+      {email:"housekeeping@frozengarden.demo",password:"Worker@123",role:"worker",department:"Housekeeping",target:"worker/index.html"},
+      {email:"restaurant@frozengarden.demo",password:"Worker@123",role:"worker",department:"Restaurant",target:"worker/index.html"},
+      {email:"kitchen@frozengarden.demo",password:"Worker@123",role:"worker",department:"Kitchen",target:"worker/index.html"},
+      {email:"maintenance@frozengarden.demo",password:"Worker@123",role:"worker",department:"Maintenance",target:"worker/index.html"},
+      {email:"inventory@frozengarden.demo",password:"Worker@123",role:"worker",department:"Inventory",target:"worker/index.html"}
+    ];
+    document.querySelector("#showPassword").addEventListener("click", function(){
+      const hidden = password.type === "password";
+      password.type = hidden ? "text" : "password";
+      this.textContent = hidden ? "Hide" : "Show";
+    });
+    document.querySelectorAll(".quick-grid button").forEach(button => button.addEventListener("click", () => {
+      email.value = button.dataset.email;
+      password.value = button.dataset.password;
+      form.requestSubmit();
+    }));
+    document.querySelector("#forgotPassword").addEventListener("click", event => {
+      event.preventDefault();
+      error.textContent = "Demo reset link has been prepared for your registered email.";
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const account = accounts.find(item => item.email === email.value.trim().toLowerCase() && item.password === password.value);
+      if (!account) { error.textContent = "The email or password does not match our records."; return; }
+      const session = {email:account.email,role:account.role,name:account.role === "admin" ? "Ananya Roy" : account.role === "manager" ? "Kabir Sen" : `${account.department || "Reception"} Team`,department:account.department || document.querySelector("#department").value || "Reception"};
+      if (document.querySelector("#remember").checked) localStorage.setItem("fgSession",JSON.stringify(session));
+      else sessionStorage.setItem("fgSession",JSON.stringify(session));
+      window.location.href = account.target;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173f35" />
+  <title>Rooms & Suites | Frozen Garden Resort & Restaurants</title>
+  <link rel="icon" href="assets/branding/app-icon.svg" type="image/svg+xml" />
+  <meta name="description" content="Explore Garden Suites, Forest Villas and Garden Pavilions at Frozen Garden Resort & Restaurants." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{background:#f7f7f2}.page-nav{height:82px;background:#173f35;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 7.5%}.page-nav .brand{color:white}.page-nav nav{display:flex;gap:28px;font-size:12px}.page-nav nav a:first-child{color:#dcbf86}.page-nav .nav-book{border:1px solid rgba(255,255,255,.5);height:40px;padding:0 16px;display:flex;align-items:center;text-transform:uppercase;font-size:9px;letter-spacing:.1em}
+    .page-hero{height:360px;background:linear-gradient(90deg,rgba(12,42,32,.78),rgba(12,42,32,.12)),url("img/052.jpg") center 54%/cover;display:flex;align-items:end;padding:0 7.5% 62px;color:white}.page-hero p{color:#dcc58f;text-transform:uppercase;letter-spacing:.18em;font-size:9px}.page-hero h1{font:500 68px/1 "Playfair Display",serif;margin:12px 0 0}
+    .rooms-list{max-width:1180px;margin:auto;padding:80px 30px 120px}.room-row{display:grid;grid-template-columns:58% 42%;min-height:430px;margin-bottom:36px;background:white}.room-row:nth-child(even){grid-template-columns:42% 58%}.room-row:nth-child(even) img{order:2}.room-row img{width:100%;height:100%;object-fit:cover}.room-info{padding:60px 55px;display:flex;flex-direction:column;justify-content:center}.room-info .kicker{color:#247a62}.room-info h2{font:500 44px/1 "Playfair Display",serif;margin:8px 0 16px}.room-info p{color:#75827a;line-height:1.8;font-size:13px}.room-meta{display:flex;gap:22px;border-top:1px solid #e5e8e2;padding-top:16px;margin:8px 0 24px;font-size:10px;color:#75827a}.room-actions{display:flex;align-items:center;justify-content:space-between}.room-actions strong{font:500 24px "Playfair Display",serif}.room-actions strong small{font:400 9px "DM Sans",sans-serif;color:#75827a}.room-actions a{height:44px;padding:0 18px;background:#173f35;color:white;display:flex;align-items:center;text-transform:uppercase;letter-spacing:.1em;font-size:9px}
+    @media(max-width:800px){.page-nav nav{display:none}.page-hero{height:300px;padding-left:20px}.page-hero h1{font-size:48px}.rooms-list{padding:40px 20px}.room-row,.room-row:nth-child(even){grid-template-columns:1fr}.room-row:nth-child(even) img{order:0}.room-row img{height:300px}.room-info{padding:40px 24px}}
+  </style>
+</head>
+<body>
+  <header class="page-nav">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 40V20M22 27C12 27 7 21 7 12c9 0 15 5 15 15ZM22 22C32 22 37 16 37 7c-9 0-15 5-15 15Z"/><path d="M13 39h18"/></svg></span><span><strong>Frozen Garden</strong><small>Resort &amp; Restaurants</small></span></a>
+    <nav><a href="rooms.html">Stay</a><a href="index.html#dining">Dining</a><a href="index.html#experiences">Experiences</a><a href="index.html#gallery">Gallery</a></nav>
+    <a class="nav-book" href="booking.html">Book a stay</a>
+  </header>
+  <section class="page-hero"><div><p>Accommodation</p><h1>Rooms &amp; Suites</h1></div></section>
+  <main class="rooms-list">
+    <article class="room-row">
+      <img src="img/052.jpg" alt="Garden Suite bedroom" />
+      <div class="room-info"><p class="kicker">Signature stay</p><h2>Garden Suite</h2><p>A spacious private retreat overlooking the flowering garden, with warm interiors and a generous day lounge.</p><div class="room-meta"><span>⛌ 65 m²</span><span>♙ 2 guests</span><span>1 king bed</span></div><div class="room-actions"><strong>₹12,500 <small>/ night</small></strong><a href="booking.html?room=garden-suite">Reserve</a></div></div>
+    </article>
+    <article class="room-row">
+      <img src="img/068.jpg" alt="Forest Villa exterior" />
+      <div class="room-info"><p class="kicker">Private escape</p><h2>Forest Villa</h2><p>Your secluded home among old trees, complete with a private sit-out, plunge pool and butler service.</p><div class="room-meta"><span>⛌ 110 m²</span><span>♙ 4 guests</span><span>2 king beds</span></div><div class="room-actions"><strong>₹18,900 <small>/ night</small></strong><a href="booking.html?room=forest-villa">Reserve</a></div></div>
+    </article>
+    <article class="room-row">
+      <img src="img/083.jpg" alt="Garden Pavilion room" />
+      <div class="room-info"><p class="kicker">Elevated calm</p><h2>Garden Pavilion</h2><p>Light-filled rooms set above the resort gardens, with a private balcony and views across the valley.</p><div class="room-meta"><span>⛌ 48 m²</span><span>♙ 2 guests</span><span>1 king bed</span></div><div class="room-actions"><strong>₹9,800 <small>/ night</small></strong><a href="booking.html?room=garden-pavilion">Reserve</a></div></div>
+    </article>
+  </main>
+</body>
+</html>

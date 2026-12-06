@@ -1,0 +1,4 @@
+Team: Frozen Garden Resort & Restaurants
+Technology: HTML5, CSS3, vanilla JavaScript ES6+
+Purpose: Frontend hospitality demonstration
+Environment: Static browser-only deployment
